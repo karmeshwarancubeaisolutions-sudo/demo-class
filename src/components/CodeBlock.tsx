@@ -25,7 +25,7 @@ export function CodeBlock({ code, language = "bash", title }: Props) {
       <div className="flex items-center justify-between border-b border-border/60 px-4 py-2">
         <div className="flex items-center gap-2">
           <span className="h-2.5 w-2.5 rounded-full bg-destructive/70" />
-          <span className="h-2.5 w-2.5 rounded-full bg-yellow-500/70" />
+          <span className="h-2.5 w-2.5 rounded-full bg-accent/70" />
           <span className="h-2.5 w-2.5 rounded-full bg-success/70" />
           <span className="ml-3 font-mono text-xs text-muted-foreground">
             {title || language}
