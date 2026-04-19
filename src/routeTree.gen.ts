@@ -9,8 +9,44 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as RegistryRouteImport } from './routes/registry'
+import { Route as InstallRouteImport } from './routes/install'
+import { Route as DockerfileRouteImport } from './routes/dockerfile'
+import { Route as DeployRouteImport } from './routes/deploy'
+import { Route as ComposeRouteImport } from './routes/compose'
+import { Route as BuildRunRouteImport } from './routes/build-run'
 import { Route as IndexRouteImport } from './routes/index'
 
+const RegistryRoute = RegistryRouteImport.update({
+  id: '/registry',
+  path: '/registry',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InstallRoute = InstallRouteImport.update({
+  id: '/install',
+  path: '/install',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DockerfileRoute = DockerfileRouteImport.update({
+  id: '/dockerfile',
+  path: '/dockerfile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeployRoute = DeployRouteImport.update({
+  id: '/deploy',
+  path: '/deploy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComposeRoute = ComposeRouteImport.update({
+  id: '/compose',
+  path: '/compose',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BuildRunRoute = BuildRunRouteImport.update({
+  id: '/build-run',
+  path: '/build-run',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +55,116 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/build-run': typeof BuildRunRoute
+  '/compose': typeof ComposeRoute
+  '/deploy': typeof DeployRoute
+  '/dockerfile': typeof DockerfileRoute
+  '/install': typeof InstallRoute
+  '/registry': typeof RegistryRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/build-run': typeof BuildRunRoute
+  '/compose': typeof ComposeRoute
+  '/deploy': typeof DeployRoute
+  '/dockerfile': typeof DockerfileRoute
+  '/install': typeof InstallRoute
+  '/registry': typeof RegistryRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/build-run': typeof BuildRunRoute
+  '/compose': typeof ComposeRoute
+  '/deploy': typeof DeployRoute
+  '/dockerfile': typeof DockerfileRoute
+  '/install': typeof InstallRoute
+  '/registry': typeof RegistryRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/build-run'
+    | '/compose'
+    | '/deploy'
+    | '/dockerfile'
+    | '/install'
+    | '/registry'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/build-run'
+    | '/compose'
+    | '/deploy'
+    | '/dockerfile'
+    | '/install'
+    | '/registry'
+  id:
+    | '__root__'
+    | '/'
+    | '/build-run'
+    | '/compose'
+    | '/deploy'
+    | '/dockerfile'
+    | '/install'
+    | '/registry'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BuildRunRoute: typeof BuildRunRoute
+  ComposeRoute: typeof ComposeRoute
+  DeployRoute: typeof DeployRoute
+  DockerfileRoute: typeof DockerfileRoute
+  InstallRoute: typeof InstallRoute
+  RegistryRoute: typeof RegistryRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/registry': {
+      id: '/registry'
+      path: '/registry'
+      fullPath: '/registry'
+      preLoaderRoute: typeof RegistryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/install': {
+      id: '/install'
+      path: '/install'
+      fullPath: '/install'
+      preLoaderRoute: typeof InstallRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dockerfile': {
+      id: '/dockerfile'
+      path: '/dockerfile'
+      fullPath: '/dockerfile'
+      preLoaderRoute: typeof DockerfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/deploy': {
+      id: '/deploy'
+      path: '/deploy'
+      fullPath: '/deploy'
+      preLoaderRoute: typeof DeployRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compose': {
+      id: '/compose'
+      path: '/compose'
+      fullPath: '/compose'
+      preLoaderRoute: typeof ComposeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/build-run': {
+      id: '/build-run'
+      path: '/build-run'
+      fullPath: '/build-run'
+      preLoaderRoute: typeof BuildRunRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,16 +177,13 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BuildRunRoute: BuildRunRoute,
+  ComposeRoute: ComposeRoute,
+  DeployRoute: DeployRoute,
+  DockerfileRoute: DockerfileRoute,
+  InstallRoute: InstallRoute,
+  RegistryRoute: RegistryRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-  }
-}
