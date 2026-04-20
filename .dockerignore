@@ -1,0 +1,10 @@
+node_modules
+dist
+.git
+.gitignore
+.prettierignore
+.prettierrc
+eslint.config.js
+bun.lockb
+Dockerfile
+.dockerignore
